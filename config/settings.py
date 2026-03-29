@@ -1,4 +1,5 @@
 import os
+import sys  # 添加sys模块导入
 import json
 
 # 项目根目录
@@ -17,7 +18,6 @@ LOG_CONFIG = {
 DOWNLOAD_CONFIG = {
     'target_dir': os.path.expanduser("~/Music"),  # 目标下载目录 - 为兼容旧代码添加
     'download_dir': os.path.expanduser("~/Music"),  # 默认下载目录
-    'cookie_path': os.path.join(BASE_DIR, "config", "cookie.txt"),  # Cookie文件路径 - 使用相对路径
     'max_retries': 3,  # 最大重试次数
     'concurrent_limit': 5,  # 并发下载限制
     'min_delay': 1,  # 下载最小延迟（秒）
@@ -45,6 +45,8 @@ def load_user_config():
 # 保存用户配置
 def save_config():
     config_path = os.path.join(os.path.dirname(__file__), 'user_settings.json')
+    # 确保目录存在
+    os.makedirs(os.path.dirname(config_path), exist_ok=True)
     try:
         import json
         with open(config_path, 'w', encoding='utf-8') as f:
@@ -74,6 +76,17 @@ load_user_config()
 # 初始化时检查配置文件是否存在下载位置设置
 if 'download_location' not in DOWNLOAD_CONFIG:
     DOWNLOAD_CONFIG['download_location'] = DOWNLOAD_CONFIG['download_dir']
+
+# 确保cookie文件路径指向用户数据目录而不是项目目录，以便在打包后也能持久化
+if getattr(sys, 'frozen', False):  # 检测是否在PyInstaller环境中运行
+    # 如果是在打包环境中运行，则将cookie文件放在用户目录下
+    import tempfile
+    USER_DATA_DIR = os.path.join(tempfile.gettempdir(), "music_downloader")
+    os.makedirs(USER_DATA_DIR, exist_ok=True)
+    DOWNLOAD_CONFIG['cookie_path'] = os.path.join(USER_DATA_DIR, "cookie.txt")
+else:
+    # 如果是在开发环境中运行，则使用项目目录下的cookie文件
+    DOWNLOAD_CONFIG['cookie_path'] = os.path.join(BASE_DIR, "config", "cookie.txt")
 
 # 多线程配置
 THREAD_CONFIG = {

@@ -57,7 +57,7 @@ class HelpDialog(QDialog):
 
         <p><strong>使用步骤：</strong></p>
         <ol>
-          <li>配置Cookie：点击"配置"菜单->"配置cookie"，确保Cookie文件有效</li>
+          <li>配置Cookie：点击"配置"菜单->"配置cookie"，确保Cookie文件有效,将yours替换为自己的</li>
           <li>配置下载位置：点击"配置"菜单->"下载位置"，选择有效的下载目录</li>
           <li>选择服务：点击"下载歌单内所有歌曲"或"下载我需要的歌曲"</li>
           <li>输入信息：输入歌单链接或歌曲ID（多个ID用空格分隔）</li>

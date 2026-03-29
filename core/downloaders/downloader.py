@@ -113,12 +113,18 @@ class MusicDownloader(BaseDownloader):
         """验证配置文件的完整性"""
         errors = []
         
-        # 检查下载目录
-        if not self.target_dir or not os.path.exists(self.target_dir):
-            errors.append("❌ 下载目录未指定或不存在")
+        # 检查下载目录 - 如果不存在则尝试创建
+        if not self.target_dir:
+            errors.append("❌ 下载目录未指定")
+        else:
+            # 尝试创建目录（如果不存在）
+            try:
+                os.makedirs(self.target_dir, exist_ok=True)
+            except Exception as e:
+                errors.append(f"❌ 无法创建下载目录: {e}")
         
         # 检查Cookie文件 - 不再强制要求存在
-        if not self.cookie_path or not os.path.exists(self.cookie_path):
+        if self.cookie_path and not os.path.exists(self.cookie_path):
             print("⚠️ Cookie文件未指定或不存在，部分功能可能受限")
         
         if errors:
