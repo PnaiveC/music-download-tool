@@ -1,6 +1,11 @@
 # 🎵 音乐下载器
 
 自用工具，不再维护，解构为脚本自用。
+```powershell
+python -m pip install -U yt-dlp
+python qq_music.py -p                   # 下载原来的默认歌单
+python qq_music.py 003aAYrm3GE0Ac       # 下载指定歌曲
+```
 一个的QQ音乐下载工具，支持单曲和歌单下载，具备智能风控、多线程并发等高级特性。
 
 ## 🌟 主要特性
